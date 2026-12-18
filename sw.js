@@ -1,7 +1,7 @@
 // Service Worker, działanie offline
 // Strategia: pliki aplikacji najpierw z sieci (nowa wersja wchodzi od razu), bez zasięgu z cache.
 // Biblioteki z CDN (PDF, podpisy) z cache, bo się nie zmieniają, a muszą działać offline.
-const CACHE = 'inwentaryzacja-rm-v38';
+const CACHE = 'inwentaryzacja-rm-v39';
 const FILES = [
   './',
   './index.html',
