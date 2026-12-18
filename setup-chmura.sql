@@ -2,7 +2,8 @@
 -- Ta sama baza i te same konta co Zadania RM (projekt Supabase zadania-rm).
 -- Uruchom RAZ: Supabase > SQL Editor > New query > wklej całość > Run.
 -- Korzysta z funkcji w_zespole() i czy_admin() z setup.sql Zadań.
--- Zasada: każdy widzi swoje protokoły, menedżer (admin, Rafał) widzi wszystkie i może je pobrać.
+-- Zasada: każdy widzi swoje protokoły, menedżer (admin, Rafał) widzi wszystkie, otwiera je i pobiera PDF.
+-- Do biura idzie każdy zapisany protokół (dane ze zdjęciami jako plik .json), a po wygenerowaniu także PDF.
 
 create table if not exists public.inwentaryzacje (
   id uuid primary key default gen_random_uuid(),
@@ -12,9 +13,12 @@ create table if not exists public.inwentaryzacje (
   adres text not null default '',
   data date,
   najemca text not null default '',
-  plik text not null,                          -- ścieżka w schowku: <osoba>/<protokol_id>.pdf
+  pozycji integer not null default 0,
+  plik_dane text,                              -- cały protokół ze zdjęciami: <osoba>/<protokol_id>.json
+  plik text,                                   -- PDF, gdy wygenerowany: <osoba>/<protokol_id>.pdf
   nazwa_pliku text not null default 'Protokol.pdf',
-  rozmiar integer,
+  rozmiar integer,                             -- rozmiar PDF w bajtach
+  pdf_kiedy timestamptz,
   utworzono timestamptz not null default now(),
   zmieniono timestamptz not null default now()
 );
@@ -29,9 +33,9 @@ create policy inwentaryzacje_wszystko on public.inwentaryzacje for all to authen
 -- projekt ma wyłączone "Automatically expose new tables", więc uprawnienia jawnie
 grant select, insert, update, delete on public.inwentaryzacje to authenticated;
 
--- ===== PDF PROTOKOŁÓW (prywatny schowek, tylko po zalogowaniu) =====
+-- ===== PLIKI PROTOKOŁÓW: dane .json i PDF (prywatny schowek, tylko po zalogowaniu) =====
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('inwentaryzacja-pdf', 'inwentaryzacja-pdf', false, 52428800, array['application/pdf'])
+values ('inwentaryzacja-pdf', 'inwentaryzacja-pdf', false, 52428800, array['application/pdf', 'application/json'])
 on conflict (id) do nothing;
 
 -- folder = id osoby, która wysłała; menedżer czyta i usuwa wszystko

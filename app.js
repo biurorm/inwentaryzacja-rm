@@ -532,7 +532,7 @@ async function renderArchive() {
     <div class="list-item" data-id="${it.id}">
       <div style="flex:1; cursor:pointer" onclick="loadInventory('${it.id}')">
         <div class="adres">${it.adres || '(brak adresu)'}</div>
-        <div class="meta">${fmtDate(it.data)} • ${countFilled(it)} pozycji</div>
+        <div class="meta">${fmtDate(it.data)} • ${countFilled(it)} pozycji${it._zBiura ? ` • <span class="z-biura">☁️ kopia od: ${it._zBiura.imie || 'zespołu'}</span>` : ''}</div>
       </div>
       <span class="badge ${it.typ === 'WPIS' ? 'wpis' : 'wypis'}">${it.typ}</span>
       <button class="reuse-archive" title="${it.typ === 'WYPIS' ? 'Utwórz przekazanie (WPIS) na bazie tego odbioru, ze zdjęciami i odczytami' : 'Utwórz odbiór (WYPIS) na bazie tego przekazania, ze zdjęciami i odczytami'}" onclick="reuseInventory('${it.id}')">↪</button>
