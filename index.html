@@ -14,12 +14,12 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="roboto-fonts.js?v=36"></script>
+  <script src="roboto-fonts.js?v=37"></script>
 </head>
 <body>
 
@@ -56,6 +56,26 @@
       </button>
     </div>
 
+    <div class="card" id="chmura-card">
+      <h2>☁️ Protokoły w biurze <span class="count" id="chmura-licznik">0</span></h2>
+      <div id="chmura-wylogowany">
+        <p class="chmura-opis">Zaloguj się kontem z Zadań RM, a każdy wygenerowany PDF sam pójdzie do biura. Rafał zobaczy go u siebie i pobierze.</p>
+        <button class="btn btn-secondary btn-full" type="button" id="chmura-btn-zaloguj">🔐 Zaloguj się</button>
+      </div>
+      <div id="chmura-zalogowany" hidden>
+        <div class="chmura-pasek">
+          <span>Zalogowano: <b id="chmura-kto"></b></span>
+          <span>
+            <button class="btn btn-sm btn-ghost" type="button" id="chmura-btn-odswiez" title="Odśwież">🔄</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="chmura-btn-wyloguj">Wyloguj</button>
+          </span>
+        </div>
+        <p class="chmura-opis" id="chmura-opis"></p>
+        <div class="chmura-kolejka" id="chmura-kolejka" hidden></div>
+        <div id="chmura-lista"></div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>📂 Zapisane wpisy z nieruchomości <span class="count" id="count-archive">0</span></h2>
       <div id="archive-list"></div>
@@ -65,6 +85,7 @@
       <h2 style="color: #92400e;">💡 Wskazówki</h2>
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #92400e;">
         <li>Dane zapisują się automatycznie w telefonie</li>
+        <li>Po zalogowaniu gotowy PDF idzie sam do biura (bez internetu wyśle się później)</li>
         <li>Wszystko działa offline, bez internetu</li>
         <li>Kliknij ikonę 🎤 obok pola, żeby dyktować głosem</li>
         <li>Aparat 📷 otwiera kamerę telefonu i dodaje zdjęcie do pozycji</li>
@@ -247,6 +268,7 @@
     <p style="margin: 0 0 16px; font-size: 13px; color: var(--muted);">
       Plik został pobrany na urządzenie. Wyślij go dalej:
     </p>
+    <p id="chmura-status" style="margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--brand);" hidden></p>
     <button class="btn btn-primary btn-full" id="btn-share-pdf" type="button" style="margin-bottom: 8px;">
       📤 Udostępnij plik (WhatsApp, Mail...)
     </button>
@@ -255,6 +277,19 @@
     </button>
     <button class="btn btn-ghost btn-full" id="btn-close-share" type="button">Zamknij</button>
   </div>
+</dialog>
+
+<!-- Modal: logowanie do biura (to samo konto co Zadania RM) -->
+<dialog id="chmura-login" style="border:0; border-radius: 14px; padding: 0; max-width: 95vw; width: 380px;">
+  <form id="chmura-login-form" style="padding: 18px;">
+    <h3 style="margin: 0 0 6px; color: var(--brand);">🔐 Logowanie do biura</h3>
+    <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">To samo konto co w Zadaniach RM.</p>
+    <div class="field"><label>E-mail</label><input type="email" id="chmura-email" autocomplete="username" required></div>
+    <div class="field"><label>Hasło</label><input type="password" id="chmura-haslo" autocomplete="current-password" required></div>
+    <p id="chmura-login-blad" style="color: var(--danger); font-size: 13px; margin: 0 0 10px;"></p>
+    <button class="btn btn-primary btn-full" type="submit" id="chmura-login-ok" style="margin-bottom: 8px;">Zaloguj</button>
+    <button class="btn btn-ghost btn-full" type="button" id="chmura-login-anuluj">Anuluj</button>
+  </form>
 </dialog>
 
 <!-- Modal: OCR (skan dowodu / dokumentu) -->
@@ -329,8 +364,11 @@
   </div>
 </dialog>
 
-<script src="data.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="config.js?v=37"></script>
+<script src="vendor/supabase.js?v=37"></script>
+<script src="data.js?v=37"></script>
+<script src="app.js?v=37"></script>
+<script src="chmura.js?v=37"></script>
 
 </body>
 </html>

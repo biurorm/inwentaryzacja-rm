@@ -2,7 +2,7 @@
 // (c) Rafał Lenart, biuro@rmnieruchomosci.pl
 
 // numer wersji widoczny w zielonym pasku; podbijać razem z ?v= w index.html i CACHE w sw.js
-const WERSJA = 36;
+const WERSJA = 37;
 document.querySelectorAll('[data-wersja]').forEach(el => { el.textContent = 'v' + WERSJA; });
 
 // ============ STATE ============
@@ -425,6 +425,7 @@ function showScreen(name) {
   if (name === 'home') {
     $('#header-subtitle').textContent = '';
     renderArchive();
+    if (window.Chmura) window.Chmura.naStart();
   } else if (name === 'rooms-select') {
     $('#header-subtitle').textContent = state.typ + ', wybierz pomieszczenia';
     renderRoomsSelect();
@@ -2221,6 +2222,15 @@ async function generatePDF(signatures = {}) {
     _lastPdfBlob = blob;
     _lastPdfFilename = fname;
     openShareModal();
+    // v37: PDF idzie sam do biura (chmura.js), status w okienku „PDF gotowy”
+    const st = document.getElementById('chmura-status');
+    if (st) st.hidden = true;
+    if (window.Chmura) {
+      if (st) { st.textContent = '☁️ Wysyłam do biura…'; st.hidden = false; }
+      window.Chmura.wyslij(blob, fname, state).then(t => {
+        if (st) { st.textContent = t; st.hidden = !t; }
+      }).catch(e => console.warn('chmura', e));
+    }
   } catch (e) {
     console.warn('blob output error', e);
     toast('PDF zapisany');

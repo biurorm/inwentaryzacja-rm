@@ -1,13 +1,16 @@
 // Service Worker, działanie offline
 // Strategia: pliki aplikacji najpierw z sieci (nowa wersja wchodzi od razu), bez zasięgu z cache.
 // Biblioteki z CDN (PDF, podpisy) z cache, bo się nie zmieniają, a muszą działać offline.
-const CACHE = 'inwentaryzacja-rm-v36';
+const CACHE = 'inwentaryzacja-rm-v37';
 const FILES = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './data.js',
+  './chmura.js',
+  './config.js',
+  './vendor/supabase.js',
   './roboto-fonts.js',
   './manifest.json',
   './logo.png',
@@ -38,6 +41,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // baza biura (Supabase) zawsze prosto z sieci, nigdy z cache
+  if (new URL(event.request.url).hostname.endsWith('supabase.co')) return;
   const zTejDomeny = new URL(event.request.url).origin === self.location.origin;
   if (!zTejDomeny) {
     event.respondWith(
