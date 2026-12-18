@@ -2,8 +2,8 @@
 // Po zalogowaniu (to samo konto co Zadania RM) KAŻDY protokół z telefonu idzie do bazy biura:
 // dane ze zdjęciami jako plik .json (także w trakcie wypełniania), a po wygenerowaniu także PDF.
 // Bez internetu nic nie ginie: dane czekają w telefonie, PDF w kolejce, i wysyłają się same, gdy wróci zasięg.
-// Menedżer (Rafał) widzi na ekranie startowym protokoły całego zespołu: otwiera je u siebie i pobiera PDF.
-// Kopia otwarta u menedżera nie wraca do biura (nie nadpisze pracy Anety).
+// Rafał i Aneta widzą na ekranie startowym protokoły całego biura (swoje i cudze): otwierają je i pobierają PDF.
+// Kopia cudzego protokołu nie wraca do biura (nie nadpisze pracy autora).
 // Bez logowania aplikacja działa jak wcześniej, tylko lokalnie.
 (function () {
   const BUCKET = 'inwentaryzacja-pdf';
@@ -249,11 +249,8 @@
     el('chmura-wylogowany').hidden = zal;
     el('chmura-zalogowany').hidden = !zal;
     if (zal) {
-      const admin = profil.rola === 'admin';
       el('chmura-kto').textContent = profil.imie || user.email;
-      el('chmura-opis').textContent = admin
-        ? 'Wszystkie protokoły zespołu, także w trakcie. „Otwórz” pokazuje całość ze zdjęciami, „PDF” pobiera gotowy plik.'
-        : 'Każdy protokół z tego telefonu idzie sam do biura, także w trakcie wypełniania. Tu widzisz, co już doszło.';
+      el('chmura-opis').textContent = 'Wszystkie protokoły biura, Twoje i zespołu, także w trakcie. „Otwórz” pokazuje całość ze zdjęciami, „PDF” pobiera gotowy plik. Twoje protokoły z tego telefonu idą tu same.';
       renderKolejka();
       if (!lista.length) el('chmura-lista').innerHTML = '<div class="chmura-pusto">Wczytuję…</div>';
     }
@@ -278,7 +275,7 @@
     const admin = profil && profil.rola === 'admin';
     el('chmura-licznik').textContent = lista.length;
     if (!lista.length) {
-      wrap.innerHTML = `<div class="chmura-pusto">${admin ? 'Jeszcze nic nie doszło.' : 'Jeszcze nic nie doszło. Protokoły z telefonu wyślą się same.'}</div>`;
+      wrap.innerHTML = `<div class="chmura-pusto">Jeszcze nic nie doszło. Protokoły z zalogowanych telefonów wyślą się same.</div>`;
       return;
     }
     wrap.innerHTML = lista.map(p => {
@@ -290,7 +287,7 @@
           <div style="flex:1; min-width:0">
             <div class="adres">${esc(p.adres || '(brak adresu)')}</div>
             <div class="meta">${p.data ? dataPL(p.data) + ' • ' : ''}${p.pozycji || 0} pozycji${p.najemca ? ' • ' + esc(p.najemca) : ''}</div>
-            <div class="meta">${admin && kto ? esc(kto) + ' • ' : ''}${status} • zmiana ${kiedy(p.zmieniono)}</div>
+            <div class="meta">${kto ? esc(kto) + ' • ' : ''}${status} • zmiana ${kiedy(p.zmieniono)}</div>
           </div>
           <span class="badge ${p.typ === 'WPIS' ? 'wpis' : 'wypis'}">${p.typ}</span>
         </div>

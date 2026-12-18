@@ -52,3 +52,5 @@ Funkcje zatwierdzone przez Rafała 2026-05-14:
 
 - v35 (28.09.2026): PESEL najemcy usuniety calkiem (formularz, skan dokumentu, PDF, czyszczenie starych protokolow w telefonie). Liczniki wody: wybor Zimna/Ciepla i Kuchnia/Lazienka/Mieszkanie na kazdym liczniku, "+ Dodaj licznik wody", usuwanie licznika wody, automatyczne grupowanie po miejscu.
 - v36 (28.09.2026): woda wg schematu Rafala: najpierw "Skad" (Kuchnia/Lazienka/Mieszkanie) dla calej grupy, potem w grupie przyciski "+ Zimna woda" i "+ Ciepla woda". Nowa grupa: "Dodaj wode, najpierw wybierz skad". Pusta grupa zostaje na ekranie po usunieciu licznikow.
+
+- v37 (18.12.2026): protokoly w biurze (chmura.js, setup-chmura.sql): logowanie kontem Zadan RM, kazdy protokol idzie do biura (dane ze zdjeciami + PDF), Rafal otwiera i pobiera protokoly Anety. Wymaga uruchomienia setup-chmura.sql w Supabase.
